@@ -108,7 +108,8 @@ Most existing solutions in the Android community suffer from severe operational 
 | Requirement | Details |
 |---|---|
 | **Supported OS** | Android 10, 11, 12, 13, 14, 15, 16, **Android 17** ✅ |
-| **Devices** | Google Pixel 3 through Pixel 9 / 9 Pro / Fold series (and compatible AOSP devices) |
+| **Devices** | Google Pixel 6 and newer (Tensor-based Pixels, including Fold series) ✅ |
+| **Legacy Devices** | Pixel 3 – Pixel 5 (Qualcomm modem): Limited by stock modem MBN firmware; rootless overrides may not register IMS on unsupported carriers ⚠️ |
 | **Network** | Connected to Wi-Fi (required by Android OS for Wireless Debugging) |
 | **Developer Options** | Wireless Debugging enabled |
 | **Root / Magisk / Shizuku** | ❌ **Not required** |
@@ -167,6 +168,9 @@ A: No. No system files or partitions are touched. You can tap **Restore Defaults
 
 **Q: Does it support physical SIM + eSIM dual standby?**  
 A: Yes. Both slots are detected and managed independently based on active subscriber IDs.
+
+**Q: Why doesn't IMS register on older Qualcomm Pixels (Pixel 3 / 4 / 4a / 5)?**  
+A: On Tensor-based Pixels (Pixel 6 and newer), IMS registration is driven directly by Android's telephony framework and `CarrierConfig`. Older Qualcomm-based Pixels rely on modem-level EFS/MBN firmware profiles; if your carrier's MBN is missing or disabled in the stock modem firmware, rootless `CarrierConfig` overrides alone cannot initiate IMS registration.
 
 ---
 
