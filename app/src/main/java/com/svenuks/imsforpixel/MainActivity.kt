@@ -609,8 +609,69 @@ fun MainScreen(recheckSignal: MutableState<Long> = remember { mutableStateOf(Sys
                         onRestoreClick = { triggerManualRestore() }
                     )
                 }
+
+                // Minimal GitHub Star Footer
+                item {
+                    GitHubStarFooter(recheckSignal = recheckSignal)
+                }
             }
         }
+    }
+}
+
+@Composable
+fun GitHubStarFooter(recheckSignal: MutableState<Long>) {
+    val context = LocalContext.current
+    var anyImsRegistered by remember { mutableStateOf(false) }
+
+    val signalValue = recheckSignal.value
+    LaunchedEffect(signalValue) {
+        val s0 = try { java.io.File(context.filesDir, "ims_status_0.txt").readText().trim().toBoolean() } catch (e: Exception) { false }
+        val s1 = try { java.io.File(context.filesDir, "ims_status_1.txt").readText().trim().toBoolean() } catch (e: Exception) { false }
+        anyImsRegistered = s0 || s1
+    }
+
+    val borderColor = if (anyImsRegistered) AccentGreen.copy(alpha = 0.45f) else BorderColor
+    val bgColor = if (anyImsRegistered) AccentGreen.copy(alpha = 0.08f) else CardBackground.copy(alpha = 0.6f)
+    val textColor = if (anyImsRegistered) AccentGreen else TextMuted
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(bgColor)
+            .border(1.dp, borderColor, RoundedCornerShape(12.dp))
+            .clickable {
+                try {
+                    val intent = Intent(
+                        Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://github.com/svenuks/ImsForPixel")
+                    )
+                    context.startActivity(intent)
+                } catch (ignored: Exception) {}
+            }
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = if (anyImsRegistered) {
+                stringResource(R.string.github_star_prompt_active)
+            } else {
+                stringResource(R.string.github_star_prompt_default)
+            },
+            color = textColor,
+            fontSize = 11.sp,
+            fontWeight = if (anyImsRegistered) FontWeight.SemiBold else FontWeight.Normal,
+            modifier = Modifier.weight(1f)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Icon(
+            imageVector = Icons.Default.Star,
+            contentDescription = null,
+            tint = if (anyImsRegistered) AccentGreen else TextMuted,
+            modifier = Modifier.size(15.dp)
+        )
     }
 }
 

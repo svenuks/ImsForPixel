@@ -66,14 +66,13 @@ Most existing solutions in the Android community suffer from severe operational 
 
 ---
 
-## 🚀 What's New in v1.1.2
+## 🚀 What's New in v1.1.3
 
-- **Fixed Pairing & Authorization Detection:** Immediately refreshes Wireless Debugging authorization status upon pairing completion or returning to the app, with automatic low-frequency retry while unpaired.
-- **Local-Only mDNS Filtering:** Filters out mDNS broadcasts from other Android devices on the same Wi-Fi network so local ADB discovery always locks onto your own device.
-- **Unlocked LTE+ & 5G (NSA/SA) Status Icons:** Added `hide_lte_plus_data_icon_bool = false` and `carrier_nr_availabilities_int_array = [1, 2]` to surface LTE+ and 5G network indicators when supported by your carrier.
-- **UI Polish:** Removed single-line truncation on bottom hint text for clean multi-language wrapping.
+- **Minimal GitHub Support Footer:** Added an unobtrusive, multi-language repository link at the bottom of the main screen that highlights cleanly once IMS registration succeeds.
 
-### Previous Highlights (v1.1.1 & v1.1.0)
+### Previous Highlights (v1.1.2, v1.1.1 & v1.1.0)
+
+- **Pairing & mDNS Reliability (v1.1.2):** Immediately refreshes Wireless Debugging authorization status upon pairing or returning to the app, filters out mDNS broadcasts from other Android devices on the same Wi-Fi network, unlocks `LTE+` / `5G` icons (`hide_lte_plus_data_icon_bool = false`, `carrier_nr_availabilities_int_array = [1, 2]`), and fixes bottom hint text truncation.
 
 - **Wi-Fi / VoLTE Deadlock Fix (v1.1.1):** Sets home network WFC preference to Cellular Preferred (`1`) while keeping roaming on Wi-Fi Preferred (`2`), ensuring VoLTE registers reliably even when Wi-Fi is connected for Wireless Debugging.
 - **Native Multi-Language Support (i18n):** Full localization in English (default), Russian (ru), and Simplified Chinese (zh-CN). The app dynamically detects and matches your device's system language without manual selection.
@@ -124,7 +123,7 @@ Most existing solutions in the Android community suffer from severe operational 
 3. Turn **Wireless debugging** ON.
 
 ### 2. Install the Application
-Download the latest `ImsForPixel-v1.1.2.apk` from [GitHub Releases](https://github.com/svenuks/ImsForPixel/releases) and install it on your device.
+Download the latest `ImsForPixel-v1.1.3.apk` from [GitHub Releases](https://github.com/svenuks/ImsForPixel/releases) and install it on your device.
 
 ### 3. Pair & Activate
 1. Launch **IMS for Pixel**.

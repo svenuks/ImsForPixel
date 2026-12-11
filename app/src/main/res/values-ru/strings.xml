@@ -84,4 +84,6 @@
     <string name="toggle_hide_advanced">Скрыть расширенные настройки</string>
     <string name="toggle_show_advanced">Показать расширенные настройки</string>
     <string name="label_adb_port">Порт подключения (ADB Port)</string>
+    <string name="github_star_prompt_default">Открытый код на GitHub • Поставьте ⭐ svenuks/ImsForPixel</string>
+    <string name="github_star_prompt_active">IMS активен! Поддержите проект ⭐ на GitHub</string>
 </resources>

@@ -84,4 +84,6 @@
     <string name="toggle_hide_advanced">隐藏高级设置</string>
     <string name="toggle_show_advanced">显示高级设置</string>
     <string name="label_adb_port">连接端口 (ADB Port)</string>
+    <string name="github_star_prompt_default">GitHub 开源项目 • 欢迎给 svenuks/ImsForPixel 点亮 ⭐</string>
+    <string name="github_star_prompt_active">IMS 已成功激活！欢迎前往 GitHub 点亮 ⭐ 支持开源</string>
 </resources>
