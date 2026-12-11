@@ -329,6 +329,10 @@ class BrokerInstrumentation : Instrumentation() {
                 bundle.putBoolean("editable_wfc_mode_bool", vowifi)
                 bundle.putBoolean("editable_wfc_roaming_mode_bool", vowifi)
                 bundle.putBoolean("carrier_default_wfc_ims_roaming_enabled_bool", wfcRoaming)
+                // Prefer cellular in home network so Wi-Fi connection during activation does not block VoLTE;
+                // prefer Wi-Fi while roaming.
+                bundle.putInt("carrier_default_wfc_ims_mode_int", 1)
+                bundle.putInt("carrier_default_wfc_ims_roaming_mode_int", 2)
 
                 // Other settings
                 bundle.putBoolean("carrier_cross_sim_ims_available_bool", crossSim)

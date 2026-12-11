@@ -66,7 +66,11 @@ Most existing solutions in the Android community suffer from severe operational 
 
 ---
 
-## 🚀 What's New in v1.1.0
+## 🚀 What's New in v1.1.1
+
+- **Fixed Wi-Fi / VoLTE Registration Deadlock:** Explicitly sets the home network WFC preference to **Cellular Preferred** (`carrier_default_wfc_ims_mode_int = 1`) while keeping roaming on **Wi-Fi Preferred** (`carrier_default_wfc_ims_roaming_mode_int = 2`). This prevents IMS registration from getting stuck on Wi-Fi (IWLAN) on carriers that do not support VoWiFi domestically while Wi-Fi is connected for Wireless Debugging.
+
+### Previous Highlights (v1.1.0)
 
 - **Native Multi-Language Support (i18n):** Full localization in English (default), Russian (ru), and Simplified Chinese (zh-CN). The app dynamically detects and matches your device's system language without manual selection.
 - **Default Carrier Aggregation (LTE+):** Built-in threshold bypass unlocks status bar `LTE+`/`4G+` indicators without adding unnecessary UI complexity.
@@ -115,7 +119,7 @@ Most existing solutions in the Android community suffer from severe operational 
 3. Turn **Wireless debugging** ON.
 
 ### 2. Install the Application
-Download the latest `ImsForPixel-v1.1.0.apk` from [GitHub Releases](https://github.com/svenuks/ImsForPixel/releases) and install it on your device.
+Download the latest `ImsForPixel-v1.1.1.apk` from [GitHub Releases](https://github.com/svenuks/ImsForPixel/releases) and install it on your device.
 
 ### 3. Pair & Activate
 1. Launch **IMS for Pixel**.
