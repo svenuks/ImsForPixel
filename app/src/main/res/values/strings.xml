@@ -66,7 +66,7 @@
     <string name="step2_title">Step 2: Enable Service &amp; Pair</string>
     <string name="step2_status_authorized">Paired and authorized</string>
     <string name="step2_status_needs_pairing">Service enabled (Pairing required)</string>
-    <string name="step2_status_prompt">Please enable Wireless Debugging in Settings</string>
+    <string name="step2_status_prompt">Enable Wireless Debugging in Developer Options</string>
     <string name="badge_authorized">Authorized</string>
     <string name="badge_unpaired">Unpaired</string>
     <string name="btn_open_wireless_debugging">Go to Wireless Debugging</string>
@@ -84,7 +84,7 @@
     <string name="toggle_hide_advanced">Hide advanced settings</string>
     <string name="toggle_show_advanced">Show advanced settings</string>
     <string name="label_adb_port">Connection Port (ADB Port)</string>
-    <string name="github_star_prompt_default">Open-source on GitHub • Star svenuks/ImsForPixel ⭐</string>
+    <string name="github_star_prompt_default">Open-source on GitHub • Give us a ⭐</string>
     <string name="github_star_prompt_active">IMS is active! Support this free tool with a ⭐ on GitHub</string>
 
     <!-- Boot Reminder, Quick Settings Tile & Diagnostics -->
@@ -95,5 +95,5 @@
     <string name="tile_subtitle_inactive">Tap to Activate</string>
     <string name="diag_legacy_qualcomm">Legacy Qualcomm Pixels (3–5) may be limited by stock modem MBN firmware.</string>
     <string name="diag_data_off">Mobile Data is off — turn on Mobile Data to allow IMS registration.</string>
-    <string name="diag_no_ims_apn">No IMS APN detected for this SIM; enable APN editing in settings to add one if needed.</string>
+    <string name="diag_no_ims_apn">No ims APN detected; check or add an \"ims\" APN in system SIM settings.</string>
 </resources>

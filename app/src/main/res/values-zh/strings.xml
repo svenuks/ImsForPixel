@@ -66,7 +66,7 @@
     <string name="step2_title">第二步：启用服务并配对</string>
     <string name="step2_status_authorized">配对成功，已授权连接</string>
     <string name="step2_status_needs_pairing">服务已开启 (需配对)</string>
-    <string name="step2_status_prompt">请在系统设置中开启无线调试</string>
+    <string name="step2_status_prompt">请在“开发者选项”中开启无线调试</string>
     <string name="badge_authorized">已授权</string>
     <string name="badge_unpaired">未配对</string>
     <string name="btn_open_wireless_debugging">去开启无线调试</string>
@@ -84,7 +84,7 @@
     <string name="toggle_hide_advanced">隐藏高级设置</string>
     <string name="toggle_show_advanced">显示高级设置</string>
     <string name="label_adb_port">连接端口 (ADB Port)</string>
-    <string name="github_star_prompt_default">GitHub 开源项目 • 欢迎给 svenuks/ImsForPixel 点亮 ⭐</string>
+    <string name="github_star_prompt_default">GitHub 开源 • 点亮 ⭐ 支持项目</string>
     <string name="github_star_prompt_active">IMS 已成功激活！欢迎前往 GitHub 点亮 ⭐ 支持开源</string>
 
     <!-- Boot Reminder, Quick Settings Tile & Diagnostics -->
@@ -93,7 +93,7 @@
     <string name="notification_boot_reminder_body">点击打开应用，开启无线调试后即可一键重新激活 VoLTE。</string>
     <string name="tile_subtitle_active">IMS 已注册</string>
     <string name="tile_subtitle_inactive">点击激活</string>
-    <string name="diag_legacy_qualcomm">提示：高通基带老机型（Pixel 3–5）受限于出厂 MBN 固件，免 Root 覆盖可能无法注册 IMS。</string>
-    <string name="diag_data_off">提示：当前移动数据已关闭，请开启移动数据以建立 IMS 语音通道。</string>
-    <string name="diag_no_ims_apn">提示：未检测到该卡的 ims 类型 APN，可在系统 APN 设置中检查补充。</string>
+    <string name="diag_legacy_qualcomm">高通基带老机型（Pixel 3–5）受限于出厂 MBN 固件，免 Root 可能无法注册 IMS。</string>
+    <string name="diag_data_off">当前移动数据已关闭，请开启移动数据以建立 IMS 语音通道。</string>
+    <string name="diag_no_ims_apn">未检测到该卡的 ims 类型 APN，请在系统 SIM 卡 APN 设置中检查补充。</string>
 </resources>
