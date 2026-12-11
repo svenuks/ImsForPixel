@@ -86,4 +86,14 @@
     <string name="label_adb_port">Connection Port (ADB Port)</string>
     <string name="github_star_prompt_default">Open-source on GitHub • Star svenuks/ImsForPixel ⭐</string>
     <string name="github_star_prompt_active">IMS is active! Support this free tool with a ⭐ on GitHub</string>
+
+    <!-- Boot Reminder, Quick Settings Tile & Diagnostics -->
+    <string name="notification_channel_boot_reminder">Reboot Reminder</string>
+    <string name="notification_boot_reminder_title">Device Rebooted</string>
+    <string name="notification_boot_reminder_body">In-memory carrier overrides were reset. Tap to re-enable Wireless Debugging and activate.</string>
+    <string name="tile_subtitle_active">IMS Registered</string>
+    <string name="tile_subtitle_inactive">Tap to Activate</string>
+    <string name="diag_legacy_qualcomm">Legacy Qualcomm Pixels (3–5) may be limited by stock modem MBN firmware.</string>
+    <string name="diag_data_off">Mobile Data is off — turn on Mobile Data to allow IMS registration.</string>
+    <string name="diag_no_ims_apn">No IMS APN detected for this SIM; enable APN editing in settings to add one if needed.</string>
 </resources>

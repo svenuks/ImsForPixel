@@ -1,8 +1,14 @@
 package com.svenuks.imsforpixel
 
+import android.os.Build
 import android.os.IBinder
 
 object ImsQueryTool {
+    private val LEGACY_QUALCOMM_DEVICES = setOf(
+        "blueline", "crosshatch", "sargo", "bonito",
+        "flame", "coral", "sunfish", "bramble", "redfin", "barbet"
+    )
+
     @JvmStatic
     fun main(args: Array<String>) {
         try {
@@ -42,10 +48,43 @@ object ImsQueryTool {
 
                 val isImsRegistered = checkImsRegistered(telephonyService, iTelephonyClass, subId, slot)
                 println("RESULT:$slot:$isImsRegistered")
+                val diag = diagnoseFailureReason(isImsRegistered, subId)
+                println("DIAG:$slot:$diag")
             }
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    private fun diagnoseFailureReason(isImsRegistered: Boolean, subId: Int): String {
+        if (isImsRegistered) return "OK"
+        if (subId <= 0 || subId == Int.MAX_VALUE) return "NO_SIM"
+
+        val device = Build.DEVICE?.lowercase() ?: ""
+        val hardware = Build.HARDWARE?.lowercase() ?: ""
+        if (device in LEGACY_QUALCOMM_DEVICES || hardware in LEGACY_QUALCOMM_DEVICES) {
+            return "LEGACY_QUALCOMM"
+        }
+
+        // Only query shell-accessible settings/provider when unregistered
+        try {
+            val dataVal = runShellOutput("settings", "get", "global", "mobile_data").trim()
+            if (dataVal == "0") return "DATA_OFF"
+        } catch (_: Exception) {}
+
+        try {
+            val apns = runShellOutput("content", "query", "--uri", "content://telephony/carriers/subId/$subId", "--projection", "type")
+            if (apns.isNotBlank() && !apns.contains("No result", ignoreCase = true) && !apns.contains("ims", ignoreCase = true)) {
+                return "NO_IMS_APN"
+            }
+        } catch (_: Exception) {}
+
+        return "OK"
+    }
+
+    private fun runShellOutput(vararg cmd: String): String {
+        val proc = ProcessBuilder(*cmd).redirectErrorStream(true).start()
+        return proc.inputStream.bufferedReader().use { it.readText() }
     }
 
     private fun checkImsRegistered(telephonyService: Any, iTelephonyClass: Class<*>, subId: Int, slot: Int): Boolean {

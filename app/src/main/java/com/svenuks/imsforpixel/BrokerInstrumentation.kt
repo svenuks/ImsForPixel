@@ -319,9 +319,10 @@ class BrokerInstrumentation : Instrumentation() {
                 bundle.putInt("lte_plus_threshold_bandwidth_khz_int", 0)
                 bundle.putIntArray("carrier_nr_availabilities_int_array", intArrayOf(1, 2))
 
-                // VoNR (5G Calling) overrides
+                // VoNR (5G Calling) & network mode menu visibility overrides
                 bundle.putBoolean("vonr_enabled_bool", vonr)
                 bundle.putBoolean("vonr_setting_visibility_bool", vonr)
+                bundle.putBoolean("hide_preferred_network_type_bool", false)
 
                 // VoWiFi (Wi-Fi Calling) & roaming overrides
                 bundle.putBoolean("carrier_wfc_ims_available_bool", vowifi)

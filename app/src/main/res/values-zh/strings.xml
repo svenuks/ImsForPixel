@@ -86,4 +86,14 @@
     <string name="label_adb_port">连接端口 (ADB Port)</string>
     <string name="github_star_prompt_default">GitHub 开源项目 • 欢迎给 svenuks/ImsForPixel 点亮 ⭐</string>
     <string name="github_star_prompt_active">IMS 已成功激活！欢迎前往 GitHub 点亮 ⭐ 支持开源</string>
+
+    <!-- Boot Reminder, Quick Settings Tile & Diagnostics -->
+    <string name="notification_channel_boot_reminder">重启恢复提醒</string>
+    <string name="notification_boot_reminder_title">手机已重启，配置已恢复默认</string>
+    <string name="notification_boot_reminder_body">点击打开应用，开启无线调试后即可一键重新激活 VoLTE。</string>
+    <string name="tile_subtitle_active">IMS 已注册</string>
+    <string name="tile_subtitle_inactive">点击激活</string>
+    <string name="diag_legacy_qualcomm">提示：高通基带老机型（Pixel 3–5）受限于出厂 MBN 固件，免 Root 覆盖可能无法注册 IMS。</string>
+    <string name="diag_data_off">提示：当前移动数据已关闭，请开启移动数据以建立 IMS 语音通道。</string>
+    <string name="diag_no_ims_apn">提示：未检测到该卡的 ims 类型 APN，可在系统 APN 设置中检查补充。</string>
 </resources>

@@ -86,4 +86,14 @@
     <string name="label_adb_port">Порт подключения (ADB Port)</string>
     <string name="github_star_prompt_default">Открытый код на GitHub • Поставьте ⭐ svenuks/ImsForPixel</string>
     <string name="github_star_prompt_active">IMS активен! Поддержите проект ⭐ на GitHub</string>
+
+    <!-- Boot Reminder, Quick Settings Tile & Diagnostics -->
+    <string name="notification_channel_boot_reminder">Напоминание после перезагрузки</string>
+    <string name="notification_boot_reminder_title">Устройство перезагружено</string>
+    <string name="notification_boot_reminder_body">Настройки оператора сброшены. Нажмите, чтобы включить беспроводную отладку и активировать снова.</string>
+    <string name="tile_subtitle_active">IMS активен</string>
+    <string name="tile_subtitle_inactive">Нажмите для активации</string>
+    <string name="diag_legacy_qualcomm">Старые модели Pixel (3–5) на Qualcomm могут быть ограничены прошивкой модема (MBN).</string>
+    <string name="diag_data_off">Мобильные данные отключены — включите передачу данных для регистрации IMS.</string>
+    <string name="diag_no_ims_apn">Для этой SIM не найден APN типа ims; при необходимости добавьте его в настройках APN.</string>
 </resources>

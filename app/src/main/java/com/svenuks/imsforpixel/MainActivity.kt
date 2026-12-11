@@ -405,6 +405,13 @@ fun MainScreen(recheckSignal: MutableState<Long> = remember { mutableStateOf(Sys
                                                     statusFile.writeText(isImsRegistered.toString())
                                                     Log.d("LocalAdb", "Updated slot $slot IMS status: $isImsRegistered")
                                                 }
+                                            } else if (line.startsWith("DIAG:")) {
+                                                val parts = line.split(":")
+                                                if (parts.size == 3) {
+                                                    val slot = parts[1].toIntOrNull() ?: continue
+                                                    val diagCode = parts[2].trim()
+                                                    java.io.File(context.filesDir, "ims_diag_$slot.txt").writeText(diagCode)
+                                                }
                                             }
                                         }
                                     }
@@ -730,6 +737,7 @@ fun ConfigPanel(
     // Load cached IMS registration status from status file updated by PC run
     var imsRegistered by remember(slotIndex) { mutableStateOf(false) }
     var configApplied by remember(slotIndex) { mutableStateOf(false) }
+    var diagCode by remember(slotIndex) { mutableStateOf("OK") }
     
     val signalValue = recheckSignal.value
     LaunchedEffect(slotIndex, signalValue) {
@@ -753,6 +761,17 @@ fun ConfigPanel(
             }
         } else {
             false
+        }
+
+        val diagFile = java.io.File(context.filesDir, "ims_diag_$slotIndex.txt")
+        diagCode = if (diagFile.exists()) {
+            try {
+                diagFile.readText().trim()
+            } catch (e: Exception) {
+                "OK"
+            }
+        } else {
+            "OK"
         }
     }
 
@@ -834,6 +853,28 @@ fun ConfigPanel(
                 ssUtEnabled = it
                 prefs.edit().putBoolean("ss_ut_slot_$slotIndex", it).putBoolean("clear_slot_$slotIndex", false).commit()
                 onConfigChanged()
+            }
+
+            if (configApplied && !imsRegistered) {
+                val diagResId = when (diagCode) {
+                    "LEGACY_QUALCOMM" -> R.string.diag_legacy_qualcomm
+                    "DATA_OFF" -> R.string.diag_data_off
+                    "NO_IMS_APN" -> R.string.diag_no_ims_apn
+                    else -> null
+                }
+                if (diagResId != null) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(diagResId),
+                        fontSize = 11.sp,
+                        color = AccentOrange,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(AccentOrange.copy(alpha = 0.1f))
+                            .padding(horizontal = 10.dp, vertical = 8.dp)
+                    )
+                }
             }
         }
     }

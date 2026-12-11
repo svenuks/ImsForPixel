@@ -66,11 +66,15 @@ Most existing solutions in the Android community suffer from severe operational 
 
 ---
 
-## 🚀 What's New in v1.1.3
+## 🚀 What's New in v1.2.0
 
-- **Minimal GitHub Support Footer:** Added an unobtrusive, multi-language repository link at the bottom of the main screen that highlights cleanly once IMS registration succeeds.
+- **Reboot Reminder & Quick Settings Tile:** Clears stale in-memory status after a reboot and notifies you to re-enable Wireless Debugging and re-activate, alongside a clean Quick Settings tile (`IMS for Pixel`) for quick status visibility and instant app launch.
+- **Non-Destructive Failure Diagnostics:** Read-only shell diagnostics surface clear, deterministic hints only when configuration is applied yet IMS remains unregistered (legacy Qualcomm MBN limits, Mobile Data disabled, or missing `ims` APN)—without ever altering system databases.
+- **Preferred Network Visibility:** Silently ensures `hide_preferred_network_type_bool = false` so 5G/LTE network mode options stay accessible.
 
-### Previous Highlights (v1.1.2, v1.1.1 & v1.1.0)
+### Previous Highlights (v1.1.3 & v1.1.2)
+
+- **Minimal GitHub Support Footer (v1.1.3):** Unobtrusive multi-language repository link at the bottom of the main screen.
 
 - **Pairing & mDNS Reliability (v1.1.2):** Immediately refreshes Wireless Debugging authorization status upon pairing or returning to the app, filters out mDNS broadcasts from other Android devices on the same Wi-Fi network, unlocks `LTE+` / `5G` icons (`hide_lte_plus_data_icon_bool = false`, `carrier_nr_availabilities_int_array = [1, 2]`), and fixes bottom hint text truncation.
 
@@ -123,7 +127,7 @@ Most existing solutions in the Android community suffer from severe operational 
 3. Turn **Wireless debugging** ON.
 
 ### 2. Install the Application
-Download the latest `ImsForPixel-v1.1.3.apk` from [GitHub Releases](https://github.com/svenuks/ImsForPixel/releases) and install it on your device.
+Download the latest `ImsForPixel-v1.2.0.apk` from [GitHub Releases](https://github.com/svenuks/ImsForPixel/releases) and install it on your device.
 
 ### 3. Pair & Activate
 1. Launch **IMS for Pixel**.
