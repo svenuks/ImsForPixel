@@ -66,14 +66,18 @@ Most existing solutions in the Android community suffer from severe operational 
 
 ---
 
-## 🚀 What's New in v1.1.1
+## 🚀 What's New in v1.1.2
 
-- **Fixed Wi-Fi / VoLTE Registration Deadlock:** Explicitly sets the home network WFC preference to **Cellular Preferred** (`carrier_default_wfc_ims_mode_int = 1`) while keeping roaming on **Wi-Fi Preferred** (`carrier_default_wfc_ims_roaming_mode_int = 2`). This prevents IMS registration from getting stuck on Wi-Fi (IWLAN) on carriers that do not support VoWiFi domestically while Wi-Fi is connected for Wireless Debugging.
+- **Fixed Pairing & Authorization Detection:** Immediately refreshes Wireless Debugging authorization status upon pairing completion or returning to the app, with automatic low-frequency retry while unpaired.
+- **Local-Only mDNS Filtering:** Filters out mDNS broadcasts from other Android devices on the same Wi-Fi network so local ADB discovery always locks onto your own device.
+- **Unlocked LTE+ & 5G (NSA/SA) Status Icons:** Added `hide_lte_plus_data_icon_bool = false` and `carrier_nr_availabilities_int_array = [1, 2]` to surface LTE+ and 5G network indicators when supported by your carrier.
+- **UI Polish:** Removed single-line truncation on bottom hint text for clean multi-language wrapping.
 
-### Previous Highlights (v1.1.0)
+### Previous Highlights (v1.1.1 & v1.1.0)
 
+- **Wi-Fi / VoLTE Deadlock Fix (v1.1.1):** Sets home network WFC preference to Cellular Preferred (`1`) while keeping roaming on Wi-Fi Preferred (`2`), ensuring VoLTE registers reliably even when Wi-Fi is connected for Wireless Debugging.
 - **Native Multi-Language Support (i18n):** Full localization in English (default), Russian (ru), and Simplified Chinese (zh-CN). The app dynamically detects and matches your device's system language without manual selection.
-- **Default Carrier Aggregation (LTE+):** Built-in threshold bypass unlocks status bar `LTE+`/`4G+` indicators without adding unnecessary UI complexity.
+- **Default Carrier Aggregation (LTE+):** Built-in threshold bypass (`lte_plus_threshold_bandwidth_khz_int = 0`) unlocks status bar `LTE+`/`4G+` indicators without adding unnecessary UI complexity.
 - **Optimized APK Footprint:** Trimmed out unused bloated vector libraries, reducing the package size by nearly 50% (~23MB) with zero risk to reflection stability.
 - **Enhanced eSIM Resolution:** Improved subscription handling on Google Tensor hardware.
 
@@ -119,7 +123,7 @@ Most existing solutions in the Android community suffer from severe operational 
 3. Turn **Wireless debugging** ON.
 
 ### 2. Install the Application
-Download the latest `ImsForPixel-v1.1.1.apk` from [GitHub Releases](https://github.com/svenuks/ImsForPixel/releases) and install it on your device.
+Download the latest `ImsForPixel-v1.1.2.apk` from [GitHub Releases](https://github.com/svenuks/ImsForPixel/releases) and install it on your device.
 
 ### 3. Pair & Activate
 1. Launch **IMS for Pixel**.

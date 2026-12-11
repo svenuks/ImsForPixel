@@ -314,8 +314,10 @@ class BrokerInstrumentation : Instrumentation() {
                 bundle.putBoolean("carrier_volte_provisioned_bool", volte)
                 bundle.putBoolean("carrier_volte_provisioning_required_bool", false)
 
-                // Carrier Aggregation / LTE+ display threshold override
+                // Carrier Aggregation / LTE+ & 5G (NSA + SA) availability and icon overrides
+                bundle.putBoolean("hide_lte_plus_data_icon_bool", false)
                 bundle.putInt("lte_plus_threshold_bandwidth_khz_int", 0)
+                bundle.putIntArray("carrier_nr_availabilities_int_array", intArrayOf(1, 2))
 
                 // VoNR (5G Calling) overrides
                 bundle.putBoolean("vonr_enabled_bool", vonr)

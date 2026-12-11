@@ -63,6 +63,7 @@ class MainActivity : ComponentActivity() {
         @JvmStatic
         var pairingPort: Int? = null
         var onAuthStatusChanged: (() -> Unit)? = null
+        val authRecheckSignal = mutableStateOf(0L)
         // Callback: notified when BrokerInstrumentation finishes (activate or restore)
         var onInstrumentDone: ((isActivate: Boolean, success: Boolean) -> Unit)? = null
     }
@@ -306,6 +307,7 @@ class MainActivity : ComponentActivity() {
                     onSuccess = {
                         Toast.makeText(this@MainActivity, getString(R.string.toast_pairing_success), Toast.LENGTH_LONG).show()
                         showPairingStatusNotification(getString(R.string.notification_pairing_success))
+                        authRecheckSignal.value = System.currentTimeMillis()
                         onAuthStatusChanged?.invoke()
                     },
                     onFailure = { error ->
@@ -315,6 +317,11 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        authRecheckSignal.value = System.currentTimeMillis()
     }
 
     override fun onDestroy() {
@@ -801,6 +808,28 @@ fun ToggleRow(
     }
 }
 
+private fun isLocalNsdService(serviceInfo: NsdServiceInfo): Boolean {
+    val hosts = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        serviceInfo.hostAddresses
+    } else {
+        @Suppress("DEPRECATION")
+        listOfNotNull(serviceInfo.host)
+    }
+    if (hosts.isEmpty()) return false
+    val localAddresses = try {
+        java.net.NetworkInterface.getNetworkInterfaces()?.toList()
+            ?.flatMap { it.inetAddresses.toList() }
+            ?.mapNotNull { it.hostAddress?.substringBefore('%') }
+            ?.toSet() ?: emptySet()
+    } catch (e: Exception) {
+        emptySet()
+    }
+    if (localAddresses.isEmpty()) return true
+    return hosts.any { addr ->
+        addr.isLoopbackAddress || localAddresses.contains(addr.hostAddress?.substringBefore('%'))
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LocalAdbCard(
@@ -823,20 +852,26 @@ fun LocalAdbCard(
     var isWifiConnected by remember { mutableStateOf(false) }
 
     val signalValue = recheckSignal.value
-    // Auth check: only re-run when portInput changes, NOT on every 1s signal tick.
-    // Running every second would spam new Kadb connections and compete with the
-    // background IMS polling loop and any active BrokerInstrumentation command.
-    LaunchedEffect(portInput) {
+    val authTrigger = MainActivity.authRecheckSignal.value
+    // Auth check: re-runs when portInput changes, on pairing success, or on resume.
+    // Retries at a low interval while unauthorized so pairing changes are picked up promptly,
+    // and stops retrying once authorized to avoid competing with BrokerInstrumentation.
+    LaunchedEffect(portInput, authTrigger) {
         val port = portInput.toIntOrNull()
         if (port != null && port > 0 && port <= 65535) {
             withContext(Dispatchers.IO) {
-                try {
-                    Kadb.create("127.0.0.1", port, 3000, 3000).use { kadb ->
-                        val response = kadb.shell("echo 1")
-                        isAuthorized = (response.exitCode == 0)
+                while (true) {
+                    val authed = try {
+                        Kadb.create("127.0.0.1", port, 3000, 3000).use { kadb ->
+                            val response = kadb.shell("echo 1")
+                            response.exitCode == 0
+                        }
+                    } catch (e: Exception) {
+                        false
                     }
-                } catch (e: Exception) {
-                    isAuthorized = false
+                    isAuthorized = authed
+                    if (authed) break
+                    delay(4000)
                 }
             }
         } else {
@@ -928,6 +963,10 @@ fun LocalAdbCard(
                         }
 
                         override fun onServiceResolved(resolvedServiceInfo: NsdServiceInfo) {
+                            if (!isLocalNsdService(resolvedServiceInfo)) {
+                                Log.d("LocalAdb", "Ignoring non-local ADB service: ${resolvedServiceInfo.serviceName} (${resolvedServiceInfo.host})")
+                                return
+                            }
                             val port = resolvedServiceInfo.port
                             Log.d("LocalAdb", "Resolved local ADB port: $port")
                             onPortInputChange(port.toString())
@@ -967,6 +1006,10 @@ fun LocalAdbCard(
                         }
 
                         override fun onServiceResolved(resolvedServiceInfo: NsdServiceInfo) {
+                            if (!isLocalNsdService(resolvedServiceInfo)) {
+                                Log.d("LocalAdb", "Ignoring non-local ADB pairing service: ${resolvedServiceInfo.serviceName} (${resolvedServiceInfo.host})")
+                                return
+                            }
                             val port = resolvedServiceInfo.port
                             Log.d("LocalAdb", "Resolved local ADB pairing port: $port")
                             pairingPortInput = port.toString()
@@ -1218,8 +1261,7 @@ fun LocalAdbCard(
                 text = stringResource(R.string.hint_ims_update),
                 fontSize = 10.sp,
                 color = AccentOrange,
-                modifier = Modifier.padding(horizontal = 2.dp),
-                maxLines = 1
+                modifier = Modifier.padding(horizontal = 2.dp)
             )
 
             // Advanced manual override
