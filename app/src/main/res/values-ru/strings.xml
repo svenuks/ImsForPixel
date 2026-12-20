@@ -99,4 +99,17 @@
     <string name="toggle_allow_apn_title">Разрешить добавление APN</string>
     <string name="toggle_allow_apn_desc">Разрешить ручное добавление APN (например, «ims») в настройках SIM. Включайте только при необходимости.</string>
     <string name="diag_ims_apn_no_iwlan">APN «ims» (_id=%1$d) исключает IWLAN, из-за чего VoWiFi может отключаться после переключения. Для полного сброса при перезагрузке приложение не изменяет базу APN.</string>
+
+    <!-- App Update -->
+    <string name="btn_check_updates">Проверить обновления</string>
+    <string name="btn_checking_updates">Проверка...</string>
+    <string name="update_dialog_title">Доступно обновление (%1$s)</string>
+    <string name="update_dialog_no_notes">На GitHub доступна новая версия IMS for Pixel.</string>
+    <string name="update_dialog_download">Скачать</string>
+    <string name="update_dialog_later">Позже</string>
+    <string name="toast_up_to_date">Установлена последняя версия (v%1$s)</string>
+    <string name="toast_update_check_failed">Не удалось проверить обновления: %1$s</string>
+    <string name="notification_channel_updates">Обновления приложения</string>
+    <string name="notification_update_title">Доступна новая версия: %1$s</string>
+    <string name="notification_update_body">Нажмите, чтобы открыть GitHub Releases и скачать обновление.</string>
 </resources>

@@ -99,4 +99,17 @@
     <string name="toggle_allow_apn_title">Allow Adding APNs</string>
     <string name="toggle_allow_apn_desc">Allow manually adding APNs (e.g., \"ims\") in system SIM settings. Only enable if needed.</string>
     <string name="diag_ims_apn_no_iwlan">Carrier \"ims\" APN (_id=%1$d) excludes IWLAN, which may drop VoWiFi after handover. This app keeps all changes non-persistent and will not modify the APN database.</string>
+
+    <!-- App Update -->
+    <string name="btn_check_updates">Check for Updates</string>
+    <string name="btn_checking_updates">Checking...</string>
+    <string name="update_dialog_title">Update Available (%1$s)</string>
+    <string name="update_dialog_no_notes">A new version of IMS for Pixel is available on GitHub.</string>
+    <string name="update_dialog_download">Download</string>
+    <string name="update_dialog_later">Later</string>
+    <string name="toast_up_to_date">You are already on the latest version (v%1$s)</string>
+    <string name="toast_update_check_failed">Failed to check for updates: %1$s</string>
+    <string name="notification_channel_updates">App Updates</string>
+    <string name="notification_update_title">New version available: %1$s</string>
+    <string name="notification_update_body">Tap to open the GitHub Releases page and download the update.</string>
 </resources>

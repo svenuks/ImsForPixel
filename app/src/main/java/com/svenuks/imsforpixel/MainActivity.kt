@@ -354,12 +354,56 @@ fun MainScreen(recheckSignal: MutableState<Long> = remember { mutableStateOf(Sys
     var selectedSimSlot by remember { mutableStateOf(0) }
     var portInput by remember { mutableStateOf("") }
     var isApplying by remember { mutableStateOf(false) }
+    var availableUpdate by remember { mutableStateOf<UpdateInfo?>(null) }
+    var isCheckingUpdate by remember { mutableStateOf(false) }
     // True while am instrument is running — pauses background ImsQueryTool polling
     val isInstrumenting = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
 
     val context = LocalContext.current
-    
+    val scope = rememberCoroutineScope()
+
+    fun runUpdateCheck(manual: Boolean) {
+        if (isCheckingUpdate) return
+        val updatePrefs = context.getSharedPreferences("update_prefs", Context.MODE_PRIVATE)
+        if (!manual) {
+            val lastCheck = updatePrefs.getLong("last_check_ms", 0L)
+            if (System.currentTimeMillis() - lastCheck < 24L * 60L * 60L * 1000L) return
+        }
+        isCheckingUpdate = true
+        scope.launch {
+            val result = withContext(Dispatchers.IO) {
+                UpdateChecker.checkLatestRelease()
+            }
+            isCheckingUpdate = false
+            result.fold(
+                onSuccess = { info ->
+                    updatePrefs.edit().putLong("last_check_ms", System.currentTimeMillis()).apply()
+                    if (info != null) {
+                        availableUpdate = info
+                        showUpdateNotification(context, info)
+                    } else if (manual) {
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.toast_up_to_date, BuildConfig.VERSION_NAME),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                },
+                onFailure = { err ->
+                    if (manual) {
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.toast_update_check_failed, err.message ?: ""),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            )
+        }
+    }
+
     LaunchedEffect(Unit) {
+        runUpdateCheck(manual = false)
         MainActivity.onAuthStatusChanged = {
             recheckSignal.value = System.currentTimeMillis()
         }
@@ -437,8 +481,6 @@ fun MainScreen(recheckSignal: MutableState<Long> = remember { mutableStateOf(Sys
             }
         }
     }
-
-    val scope = rememberCoroutineScope()
 
     fun triggerManualApply() {
         val port = portInput.toIntOrNull()
@@ -629,9 +671,121 @@ fun MainScreen(recheckSignal: MutableState<Long> = remember { mutableStateOf(Sys
                 item {
                     GitHubStarFooter(recheckSignal = recheckSignal)
                 }
+
+                // Check for Updates button
+                item {
+                    UpdateCheckButton(
+                        isChecking = isCheckingUpdate,
+                        onCheckClick = { runUpdateCheck(manual = true) }
+                    )
+                }
             }
         }
+
+        val info = availableUpdate
+        if (info != null) {
+            AlertDialog(
+                onDismissRequest = { availableUpdate = null },
+                title = {
+                    Text(
+                        text = stringResource(R.string.update_dialog_title, info.version),
+                        color = TextLight,
+                        fontWeight = FontWeight.Bold
+                    )
+                },
+                text = {
+                    Text(
+                        text = info.notes.ifBlank { stringResource(R.string.update_dialog_no_notes) },
+                        color = TextMuted,
+                        fontSize = 13.sp
+                    )
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            try {
+                                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(info.url))
+                                context.startActivity(intent)
+                            } catch (ignored: Exception) {}
+                            availableUpdate = null
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = PrimaryGradEnd)
+                    ) {
+                        Text(stringResource(R.string.update_dialog_download), color = TextLight)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { availableUpdate = null }) {
+                        Text(stringResource(R.string.update_dialog_later), color = TextMuted)
+                    }
+                },
+                containerColor = CardBackground
+            )
+        }
     }
+}
+
+@Composable
+fun UpdateCheckButton(
+    isChecking: Boolean,
+    onCheckClick: () -> Unit
+) {
+    TextButton(
+        onClick = onCheckClick,
+        enabled = !isChecking,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = if (isChecking) stringResource(R.string.btn_checking_updates) else stringResource(R.string.btn_check_updates),
+            color = TextMuted,
+            fontSize = 12.sp
+        )
+    }
+}
+
+private fun showUpdateNotification(context: Context, info: UpdateInfo) {
+    val prefs = context.getSharedPreferences("update_prefs", Context.MODE_PRIVATE)
+    if (prefs.getString("notified_version", null) == info.version) return
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        val granted = androidx.core.content.ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.POST_NOTIFICATIONS
+        ) == PackageManager.PERMISSION_GRANTED
+        if (!granted) return
+    }
+
+    val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+    val channelId = "update_channel"
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        val channel = NotificationChannel(
+            channelId,
+            context.getString(R.string.notification_channel_updates),
+            NotificationManager.IMPORTANCE_DEFAULT
+        )
+        manager.createNotificationChannel(channel)
+    }
+
+    val viewIntent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(info.url)).apply {
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    }
+    val pendingIntent = PendingIntent.getActivity(
+        context,
+        303,
+        viewIntent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    val notification = NotificationCompat.Builder(context, channelId)
+        .setSmallIcon(android.R.drawable.stat_sys_download_done)
+        .setContentTitle(context.getString(R.string.notification_update_title, info.version))
+        .setContentText(context.getString(R.string.notification_update_body))
+        .setContentIntent(pendingIntent)
+        .setAutoCancel(true)
+        .build()
+
+    manager.notify(303, notification)
+    prefs.edit().putString("notified_version", info.version).apply()
 }
 
 @Composable

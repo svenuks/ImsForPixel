@@ -99,4 +99,17 @@
     <string name="toggle_allow_apn_title">允许添加 APN</string>
     <string name="toggle_allow_apn_desc">允许在系统 SIM 设置中手动添加 APN（如 ims）。仅在需要时开启。</string>
     <string name="diag_ims_apn_no_iwlan">检测到运营商 ims APN（_id=%1$d）不包含 IWLAN，可能导致 VoWiFi 切换后掉线。为确保重启可完全还原，本应用不会修改 APN 数据库。</string>
+
+    <!-- App Update -->
+    <string name="btn_check_updates">检查更新</string>
+    <string name="btn_checking_updates">正在检查...</string>
+    <string name="update_dialog_title">发现新版本 (%1$s)</string>
+    <string name="update_dialog_no_notes">GitHub 上已发布新版 IMS for Pixel。</string>
+    <string name="update_dialog_download">前往下载</string>
+    <string name="update_dialog_later">稍后</string>
+    <string name="toast_up_to_date">当前已是最新版本 (v%1$s)</string>
+    <string name="toast_update_check_failed">检查更新失败: %1$s</string>
+    <string name="notification_channel_updates">应用更新提醒</string>
+    <string name="notification_update_title">发现新版本：%1$s</string>
+    <string name="notification_update_body">点击前往 GitHub Releases 页面下载更新。</string>
 </resources>
