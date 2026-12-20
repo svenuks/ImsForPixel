@@ -97,8 +97,8 @@
     <string name="diag_data_off">Мобильные данные отключены — включите передачу данных для регистрации IMS.</string>
     <string name="diag_no_ims_apn">Для этой SIM не найден APN типа ims; при необходимости добавьте его в настройках APN.</string>
     <string name="toggle_allow_apn_title">Разрешить добавление APN</string>
-    <string name="toggle_allow_apn_desc">Разрешить ручное добавление APN (например, «ims») в настройках SIM. Включайте только при необходимости.</string>
-    <string name="diag_ims_apn_no_iwlan">APN «ims» (_id=%1$d) исключает IWLAN, из-за чего VoWiFi может отключаться после переключения. Для полного сброса при перезагрузке приложение не изменяет базу APN.</string>
+    <string name="toggle_allow_apn_desc">Ручное добавление APN в настройках SIM</string>
+    <string name="diag_ims_apn_no_iwlan">IMS APN исключает IWLAN; VoWiFi может отключаться.</string>
 
     <!-- App Update -->
     <string name="btn_check_updates">Проверить обновления</string>

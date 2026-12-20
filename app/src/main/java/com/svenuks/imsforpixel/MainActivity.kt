@@ -1067,7 +1067,7 @@ fun ConfigPanel(
             if (restrictedApnId != null) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = stringResource(R.string.diag_ims_apn_no_iwlan, restrictedApnId),
+                    text = stringResource(R.string.diag_ims_apn_no_iwlan),
                     fontSize = 11.sp,
                     color = AccentOrange,
                     modifier = Modifier
