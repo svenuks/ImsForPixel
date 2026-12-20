@@ -412,6 +412,13 @@ fun MainScreen(recheckSignal: MutableState<Long> = remember { mutableStateOf(Sys
                                                     val diagCode = parts[2].trim()
                                                     java.io.File(context.filesDir, "ims_diag_$slot.txt").writeText(diagCode)
                                                 }
+                                            } else if (line.startsWith("APN_IWLAN:")) {
+                                                val parts = line.split(":", limit = 3)
+                                                if (parts.size == 3) {
+                                                    val slot = parts[1].toIntOrNull() ?: continue
+                                                    val iwlanState = parts[2].trim()
+                                                    java.io.File(context.filesDir, "ims_apn_iwlan_$slot.txt").writeText(iwlanState)
+                                                }
                                             }
                                         }
                                     }
@@ -601,6 +608,7 @@ fun MainScreen(recheckSignal: MutableState<Long> = remember { mutableStateOf(Sys
                     ConfigPanel(
                         slotIndex = selectedSimSlot,
                         recheckSignal = recheckSignal,
+                        portInput = portInput,
                         onConfigChanged = {}
                     )
                 }
@@ -719,9 +727,11 @@ fun SimSelectorTabs(
 fun ConfigPanel(
     slotIndex: Int,
     recheckSignal: MutableState<Long>,
+    portInput: String = "",
     onConfigChanged: () -> Unit
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val prefs = remember(slotIndex) {
         context.getSharedPreferences("volte_settings", Context.MODE_PRIVATE)
     }
@@ -738,6 +748,8 @@ fun ConfigPanel(
     var imsRegistered by remember(slotIndex) { mutableStateOf(false) }
     var configApplied by remember(slotIndex) { mutableStateOf(false) }
     var diagCode by remember(slotIndex) { mutableStateOf("OK") }
+    var apnIwlanIssue by remember(slotIndex) { mutableStateOf<Pair<Int, Int>?>(null) }
+    var isFixingIwlan by remember(slotIndex) { mutableStateOf(false) }
     
     val signalValue = recheckSignal.value
     LaunchedEffect(slotIndex, signalValue) {
@@ -772,6 +784,25 @@ fun ConfigPanel(
             }
         } else {
             "OK"
+        }
+
+        val iwlanFile = java.io.File(context.filesDir, "ims_apn_iwlan_$slotIndex.txt")
+        apnIwlanIssue = if (iwlanFile.exists()) {
+            try {
+                val raw = iwlanFile.readText().trim()
+                if (raw == "OK" || raw.isEmpty()) {
+                    null
+                } else {
+                    val parts = raw.split(":")
+                    val id = parts.getOrNull(0)?.toIntOrNull()
+                    val mask = parts.getOrNull(1)?.toIntOrNull()
+                    if (id != null && mask != null && id > 0 && mask > 0) id to mask else null
+                }
+            } catch (e: Exception) {
+                null
+            }
+        } else {
+            null
         }
     }
 
@@ -854,6 +885,11 @@ fun ConfigPanel(
                 prefs.edit().putBoolean("ss_ut_slot_$slotIndex", it).putBoolean("clear_slot_$slotIndex", false).commit()
                 onConfigChanged()
             }
+            ToggleRow(stringResource(R.string.toggle_allow_apn_title), stringResource(R.string.toggle_allow_apn_desc), allowApnEdit) {
+                allowApnEdit = it
+                prefs.edit().putBoolean("allow_apn_slot_$slotIndex", it).putBoolean("clear_slot_$slotIndex", false).commit()
+                onConfigChanged()
+            }
 
             if (configApplied && !imsRegistered) {
                 val diagResId = when (diagCode) {
@@ -874,6 +910,70 @@ fun ConfigPanel(
                             .background(AccentOrange.copy(alpha = 0.1f))
                             .padding(horizontal = 10.dp, vertical = 8.dp)
                     )
+                }
+            }
+
+            val iwlanPair = apnIwlanIssue
+            if (iwlanPair != null) {
+                val (apnId, newBitmask) = iwlanPair
+                Spacer(modifier = Modifier.height(8.dp))
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(AccentOrange.copy(alpha = 0.1f))
+                        .padding(horizontal = 10.dp, vertical = 8.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.diag_ims_apn_no_iwlan),
+                        fontSize = 11.sp,
+                        color = AccentOrange
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Button(
+                        onClick = {
+                            val port = portInput.toIntOrNull()
+                            if (port == null || port <= 0 || port > 65535) {
+                                Toast.makeText(context, context.getString(R.string.toast_enable_wireless_debugging), Toast.LENGTH_SHORT).show()
+                                return@Button
+                            }
+                            isFixingIwlan = true
+                            scope.launch {
+                                val res = withContext(Dispatchers.IO) {
+                                    try {
+                                        Kadb.create("127.0.0.1", port, 15000, 15000).use { kadb ->
+                                            val cmd = "content update --uri content://telephony/carriers --bind network_type_bitmask:i:$newBitmask --where \"_id=$apnId\""
+                                            val resp = kadb.shell(cmd)
+                                            if (resp.exitCode == 0) Result.success(Unit)
+                                            else Result.failure(Exception("Exit code ${resp.exitCode}: ${resp.output}"))
+                                        }
+                                    } catch (e: Exception) {
+                                        Result.failure(e)
+                                    }
+                                }
+                                isFixingIwlan = false
+                                res.fold(
+                                    onSuccess = {
+                                        try {
+                                            java.io.File(context.filesDir, "ims_apn_iwlan_$slotIndex.txt").writeText("OK")
+                                        } catch (_: Exception) {}
+                                        apnIwlanIssue = null
+                                        Toast.makeText(context, context.getString(R.string.toast_iwlan_apn_fixed), Toast.LENGTH_LONG).show()
+                                        recheckSignal.value = System.currentTimeMillis()
+                                    },
+                                    onFailure = { err ->
+                                        Toast.makeText(context, context.getString(R.string.toast_iwlan_apn_fix_failed, err.message ?: ""), Toast.LENGTH_LONG).show()
+                                    }
+                                )
+                            }
+                        },
+                        enabled = !isFixingIwlan,
+                        colors = ButtonDefaults.buttonColors(containerColor = AccentOrange, contentColor = BackgroundDark),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        modifier = Modifier.height(32.dp)
+                    ) {
+                        Text(stringResource(R.string.btn_fix_iwlan_apn), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }

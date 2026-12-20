@@ -175,6 +175,9 @@ A: Yes. Both slots are detected and managed independently based on active subscr
 **Q: Why doesn't IMS register on older Qualcomm Pixels (Pixel 3 / 4 / 4a / 5)?**  
 A: On Tensor-based Pixels (Pixel 6 and newer), IMS registration is driven directly by Android's telephony framework and `CarrierConfig`. Older Qualcomm-based Pixels rely on modem-level EFS/MBN firmware profiles; if your carrier's MBN is missing or disabled in the stock modem firmware, rootless `CarrierConfig` overrides alone cannot initiate IMS registration.
 
+**Q: After tapping "Restore Defaults", my phone cannot connect to the mobile network (even after reboot). What should I do?**  
+A: Go to **Settings → System → Reset options → Reset mobile network settings**. This clears cached telephony/APN/carrier config state and restores cellular registration (confirmed on Pixel 9a / Android 17).
+
 ---
 
 ## 📄 License

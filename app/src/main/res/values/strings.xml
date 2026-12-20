@@ -96,4 +96,10 @@
     <string name="diag_legacy_qualcomm">Legacy Qualcomm Pixels (3–5) may be limited by stock modem MBN firmware.</string>
     <string name="diag_data_off">Mobile Data is off — turn on Mobile Data to allow IMS registration.</string>
     <string name="diag_no_ims_apn">No ims APN detected; check or add an \"ims\" APN in system SIM settings.</string>
+    <string name="toggle_allow_apn_title">Allow Adding APNs</string>
+    <string name="toggle_allow_apn_desc">Allow manually adding APNs (e.g., \"ims\") in system SIM settings. Only enable if needed.</string>
+    <string name="diag_ims_apn_no_iwlan">The carrier \"ims\" APN restricts network_type_bitmask and excludes IWLAN, which can drop VoWiFi after handover. Tap below to add the IWLAN bit (persists across reboots; revert via Reset mobile network settings).</string>
+    <string name="btn_fix_iwlan_apn">Add IWLAN to IMS APN</string>
+    <string name="toast_iwlan_apn_fixed">Updated IMS APN bitmask to include IWLAN</string>
+    <string name="toast_iwlan_apn_fix_failed">Failed to update IMS APN: %1$s</string>
 </resources>
