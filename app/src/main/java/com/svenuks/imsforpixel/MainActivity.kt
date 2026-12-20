@@ -972,21 +972,26 @@ fun ConfigPanel(
                     text = stringResource(R.string.config_panel_title, slotIndex + 1),
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
-                    color = TextLight
+                    color = TextLight,
+                    modifier = Modifier.weight(1f).padding(end = 10.dp)
                 )
-                
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(
+                    horizontalAlignment = Alignment.End,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
                             .background(if (configApplied) AccentGreen.copy(alpha = 0.15f) else BorderColor.copy(alpha = 0.3f))
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                            .padding(horizontal = 8.dp, vertical = 2.dp)
                     ) {
                         Text(
                             text = if (configApplied) stringResource(R.string.badge_config_applied) else stringResource(R.string.badge_config_default),
                             color = if (configApplied) AccentGreen else TextMuted,
                             fontWeight = FontWeight.SemiBold,
-                            fontSize = 10.sp
+                            fontSize = 10.sp,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
 
@@ -994,13 +999,15 @@ fun ConfigPanel(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
                             .background(if (imsRegistered) AccentGreen.copy(alpha = 0.15f) else AccentRed.copy(alpha = 0.15f))
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                            .padding(horizontal = 8.dp, vertical = 2.dp)
                     ) {
                         Text(
                             text = if (imsRegistered) stringResource(R.string.badge_ims_registered) else stringResource(R.string.badge_ims_not_registered),
                             color = if (imsRegistered) AccentGreen else AccentRed,
                             fontWeight = FontWeight.SemiBold,
-                            fontSize = 10.sp
+                            fontSize = 10.sp,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
@@ -1380,7 +1387,7 @@ fun LocalAdbCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
                     Text(stringResource(R.string.step1_title), fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = TextLight)
                     Text(stringResource(R.string.step1_desc), fontSize = 10.sp, color = TextMuted)
                 }
@@ -1409,7 +1416,7 @@ fun LocalAdbCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
                     Text(stringResource(R.string.step2_title), fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = TextLight)
                     Text(
                         text = if (isAuthorized) stringResource(R.string.step2_status_authorized) else if (portInput.isNotEmpty()) stringResource(R.string.step2_status_needs_pairing) else stringResource(R.string.step2_status_prompt),
