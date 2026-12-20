@@ -98,8 +98,5 @@
     <string name="diag_no_ims_apn">未检测到该卡的 ims 类型 APN，请在系统 SIM 卡 APN 设置中检查补充。</string>
     <string name="toggle_allow_apn_title">允许添加 APN</string>
     <string name="toggle_allow_apn_desc">允许在系统 SIM 设置中手动添加 APN（如 ims）。仅在需要时开启。</string>
-    <string name="diag_ims_apn_no_iwlan">检测到运营商隐藏的 ims APN 限制了网络制式（不包含 IWLAN），可能导致 VoWiFi 切换后立刻掉线。点击下方可为该 APN 补上 IWLAN 位（写入 APN 数据库并跨重启保留，可通过重置移动网络设置还原）。</string>
-    <string name="btn_fix_iwlan_apn">为 IMS APN 补上 IWLAN</string>
-    <string name="toast_iwlan_apn_fixed">已更新 IMS APN 位掩码以支持 IWLAN</string>
-    <string name="toast_iwlan_apn_fix_failed">更新 IMS APN 失败: %1$s</string>
+    <string name="diag_ims_apn_no_iwlan">检测到运营商 ims APN（_id=%1$d）不包含 IWLAN，可能导致 VoWiFi 切换后掉线。为确保重启可完全还原，本应用不会修改 APN 数据库。</string>
 </resources>

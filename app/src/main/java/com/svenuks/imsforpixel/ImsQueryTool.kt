@@ -9,7 +9,7 @@ object ImsQueryTool {
         "flame", "coral", "sunfish", "bramble", "redfin", "barbet"
     )
     // TelephonyManager.getBitMaskForNetworkType(NETWORK_TYPE_IWLAN=18) == 1 << 17
-    private const val NETWORK_TYPE_IWLAN_BITMASK = 1 shl (18 - 1)
+    private const val NETWORK_TYPE_IWLAN_BITMASK = 1L shl (18 - 1)
 
     @JvmStatic
     fun main(args: Array<String>) {
@@ -70,22 +70,22 @@ object ImsQueryTool {
             )
             if (output.isBlank() || output.contains("No result", ignoreCase = true)) return null
 
+            val rowPrefixRegex = Regex("""^Row:\s+\d+\s+""")
             val idRegex = Regex("""(?:^|,\s*)_id=(\d+)""")
             val typeRegex = Regex("""(?:^|,\s*)type=(.*?)(?:,\s*[a-zA-Z_]+=|$)""")
             val maskRegex = Regex("""(?:^|,\s*)network_type_bitmask=(-?\d+)""")
 
             for (line in output.lines()) {
                 if (!line.startsWith("Row:")) continue
-                val body = line.substringAfter(" ")
+                val body = rowPrefixRegex.replace(line, "")
                 val typeStr = typeRegex.find(body)?.groupValues?.get(1)?.trim() ?: continue
                 val hasIms = typeStr.split(',').any { it.trim().equals("ims", ignoreCase = true) }
                 if (!hasIms) continue
 
                 val id = idRegex.find(body)?.groupValues?.get(1)?.toIntOrNull() ?: continue
-                val bitmask = maskRegex.find(body)?.groupValues?.get(1)?.toIntOrNull() ?: continue
-                if (bitmask > 0 && (bitmask and NETWORK_TYPE_IWLAN_BITMASK) == 0) {
-                    val newBitmask = bitmask or NETWORK_TYPE_IWLAN_BITMASK
-                    return "$id:$newBitmask"
+                val bitmask = maskRegex.find(body)?.groupValues?.get(1)?.toLongOrNull() ?: continue
+                if (bitmask > 0L && (bitmask and NETWORK_TYPE_IWLAN_BITMASK) == 0L) {
+                    return "RESTRICTED:$id"
                 }
             }
             null
