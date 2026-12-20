@@ -273,10 +273,6 @@ class BrokerInstrumentation : Instrumentation() {
             if (clear) {
                 Log.d(TAG, "Clearing config for slot $slotIndex (subId $subId)")
                 try {
-                    val appliedFile = java.io.File(context.filesDir, "config_applied_$slotIndex.txt")
-                    appliedFile.writeText("false")
-                } catch (e: Exception) {}
-                try {
                     val overrideMethod = carrierConfigManager.javaClass.declaredMethods.firstOrNull {
                         it.name == "overrideConfig" && it.parameterTypes.size == 3
                     } ?: carrierConfigManager.javaClass.declaredMethods.firstOrNull {
@@ -289,6 +285,10 @@ class BrokerInstrumentation : Instrumentation() {
                         } else {
                             overrideMethod.invoke(carrierConfigManager, subId, null)
                         }
+                        try {
+                            val appliedFile = java.io.File(context.filesDir, "config_applied_$slotIndex.txt")
+                            appliedFile.writeText("false")
+                        } catch (e: Exception) {}
                     }
                 } catch (e: Exception) {
                     Log.e(TAG, "Failed to clear carrier config reflectively for subId $subId", e)
@@ -342,7 +342,9 @@ class BrokerInstrumentation : Instrumentation() {
                 bundle.putBoolean("enable_cross_sim_calling_on_opportunistic_data_bool", crossSim)
                 bundle.putBoolean("carrier_supports_ss_over_ut_bool", ssUt)
                 bundle.putBoolean("show_ims_registration_status_bool", showIms)
-                bundle.putBoolean("allow_adding_apns_bool", allowApn)
+                if (allowApn) {
+                    bundle.putBoolean("allow_adding_apns_bool", true)
+                }
 
                 Log.d(TAG, "Applying config for slot $slotIndex (subId $subId): VoLTE=$volte, VoNR=$vonr, VoWiFi=$vowifi")
                 

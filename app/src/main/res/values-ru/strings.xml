@@ -96,4 +96,20 @@
     <string name="diag_legacy_qualcomm">Старые модели Pixel (3–5) на Qualcomm могут быть ограничены прошивкой модема (MBN).</string>
     <string name="diag_data_off">Мобильные данные отключены — включите передачу данных для регистрации IMS.</string>
     <string name="diag_no_ims_apn">Для этой SIM не найден APN типа ims; при необходимости добавьте его в настройках APN.</string>
+    <string name="toggle_allow_apn_title">Разрешить добавление APN</string>
+    <string name="toggle_allow_apn_desc">Ручное добавление APN в настройках SIM</string>
+    <string name="diag_ims_apn_no_iwlan">IMS APN исключает IWLAN; VoWiFi может отключаться.</string>
+
+    <!-- App Update -->
+    <string name="btn_check_updates">Проверить обновления</string>
+    <string name="btn_checking_updates">Проверка...</string>
+    <string name="update_dialog_title">Доступно обновление (%1$s)</string>
+    <string name="update_dialog_no_notes">На GitHub доступна новая версия IMS for Pixel.</string>
+    <string name="update_dialog_download">Скачать</string>
+    <string name="update_dialog_later">Позже</string>
+    <string name="toast_up_to_date">Установлена последняя версия (v%1$s)</string>
+    <string name="toast_update_check_failed">Не удалось проверить обновления: %1$s</string>
+    <string name="notification_channel_updates">Обновления приложения</string>
+    <string name="notification_update_title">Доступна новая версия: %1$s</string>
+    <string name="notification_update_body">Нажмите, чтобы открыть GitHub Releases и скачать обновление.</string>
 </resources>

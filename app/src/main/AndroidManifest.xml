@@ -14,7 +14,7 @@
         android:targetPackage="com.svenuks.imsforpixel"/>
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="IMS for Pixel"
         android:supportsRtl="true"

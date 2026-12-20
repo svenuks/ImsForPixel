@@ -96,4 +96,20 @@
     <string name="diag_legacy_qualcomm">Legacy Qualcomm Pixels (3–5) may be limited by stock modem MBN firmware.</string>
     <string name="diag_data_off">Mobile Data is off — turn on Mobile Data to allow IMS registration.</string>
     <string name="diag_no_ims_apn">No ims APN detected; check or add an \"ims\" APN in system SIM settings.</string>
+    <string name="toggle_allow_apn_title">Allow Adding APNs</string>
+    <string name="toggle_allow_apn_desc">Allow manually adding APNs in SIM settings</string>
+    <string name="diag_ims_apn_no_iwlan">IMS APN excludes IWLAN; VoWiFi may drop after handover.</string>
+
+    <!-- App Update -->
+    <string name="btn_check_updates">Check for Updates</string>
+    <string name="btn_checking_updates">Checking...</string>
+    <string name="update_dialog_title">Update Available (%1$s)</string>
+    <string name="update_dialog_no_notes">A new version of IMS for Pixel is available on GitHub.</string>
+    <string name="update_dialog_download">Download</string>
+    <string name="update_dialog_later">Later</string>
+    <string name="toast_up_to_date">You are already on the latest version (v%1$s)</string>
+    <string name="toast_update_check_failed">Failed to check for updates: %1$s</string>
+    <string name="notification_channel_updates">App Updates</string>
+    <string name="notification_update_title">New version available: %1$s</string>
+    <string name="notification_update_body">Tap to open the GitHub Releases page and download the update.</string>
 </resources>
